@@ -1,0 +1,7 @@
+name = "dhtt-tricategories"
+version = "1.0.0"
+defaultTargets = ["TriDHTT"]
+
+[[lean_lib]]
+name = "TriDHTT"
+roots = ["TriDHTT"]
