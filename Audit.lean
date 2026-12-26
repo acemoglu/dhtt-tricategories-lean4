@@ -170,3 +170,11 @@ import TriDHTT
 -- Unconditional Constructive Converse GPS Coherence Theorem (GPSTricategory ≃ GrayCategory)
 #print axioms TriDHTT.yonedaTrihom
 #print axioms TriDHTT.gpsCoherence
+
+-- Baez–Dolan Periodic Table (n = 3, k = 1, 2): Delooping & Braided Monoidal Emergence
+#print axioms TriDHTT.Frontier.oneObj_strictifies_to_grayMonoid
+#print axioms TriDHTT.Frontier.grayLoop2Braided
+#print axioms TriDHTT.Frontier.gpsLoop2Braided
+#print axioms TriDHTT.Frontier.oneObjOne1Cell_braided
+#print axioms TriDHTT.Frontier.BraidPhase.braidPhase_inter_ne_inv
+#print axioms TriDHTT.Frontier.BraidPhase.braidPhase_not_symmetric

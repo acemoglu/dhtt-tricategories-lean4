@@ -22,3 +22,4 @@ import TriDHTT.Coherence.IndexedStrict2Cat
 import TriDHTT.Coherence.GPSStrictifyFinal
 import TriDHTT.Coherence.GPSLocalBiequivWrap
 import TriDHTT.Coherence.GPSCoherenceCohEnd2
+import TriDHTT.Frontier.BaezDolanDelooping
