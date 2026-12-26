@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization in your research, please cite it as below."
+title: "TriDHTT: Tricategorical Directed Homotopy Type Theory and Constructive Converse GPS Coherence in Lean 4"
+type: software
+authors:
+  - given-names: "Bugra"
+    family-names: "Acemoglu"
+repository-code: "https://github.com/acemoglu/dhtt-tricategories-lean4"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-26"
+keywords:
+  - lean4
+  - formal-verification
+  - category-theory
+  - tricategories
+  - gray-categories
+  - gps-coherence
+  - directed-homotopy-type-theory
+  - braided-monoidal-categories

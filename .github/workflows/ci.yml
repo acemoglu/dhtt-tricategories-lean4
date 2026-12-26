@@ -1,0 +1,40 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [main, frontier]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build all Lean 4 targets (Mathlib-free)
+        run: lake build
+
+      - name: Run axiom audit and examples
+        run: |
+          lake env lean Audit.lean > audit.out
+          cat audit.out
+          if grep -q "Classical.choice\|sorryAx" audit.out; then
+            echo "ERROR: Forbidden axiom detected in Audit.lean!"
+            exit 1
+          fi
+          lake env lean Examples/LiveDemo.lean
+
+      - name: Check zero sorry/admit/custom axioms in source
+        run: |
+          if grep -rnE '^\s*(sorry|admit|axiom )\b' TriDHTT/ TriDHTT.lean Audit.lean Examples/; then
+            echo "ERROR: Forbidden source token found!"
+            exit 1
+          fi
+          echo "Source hygiene check passed (0 sorry/admit/axiom)."
